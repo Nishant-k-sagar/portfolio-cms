@@ -409,12 +409,12 @@ const config = {
     },
     {
       name: "experience",
-      livePath: "/",
+      livePath: "/experience/{{slug}}/",
       label: "Experience",
       folder: "src/content/experience",
       filename: "{{slug}}.md",
-      sort: { field: "title", order: "asc" },
-      listFields: ["title", "state"],
+      sort: { field: "start", order: "desc" },
+      listFields: ["title", "start", "state"],
       fields: [
         {
           name: "title",
@@ -431,6 +431,14 @@ const config = {
           required: true,
           max: 200,
           help: 'For example "Docstribe AI". Shown under the role title.',
+        },
+        {
+          name: "excerpt",
+          label: "Excerpt",
+          type: "text",
+          max: 300,
+          rows: 3,
+          help: "Short summary shown on the home page card and used as the page description.",
         },
         {
           name: "url",

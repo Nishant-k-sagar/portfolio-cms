@@ -80,12 +80,16 @@ describe("frontmatter", () => {
       {
         title: "Software Engineer",
         company: "Docstribe AI",
+        excerpt: "Built production AI agents and the APIs behind them.",
         start: "2024-01",
         end: "2024-12",
         order: 1,
         status: "published",
       },
       experience,
+    );
+    expect(output).toContain(
+      'excerpt: "Built production AI agents and the APIs behind them."',
     );
     // Quoted so YAML keeps them strings for the portfolio's monthString refine.
     expect(output).toContain('start: "2024-01"');

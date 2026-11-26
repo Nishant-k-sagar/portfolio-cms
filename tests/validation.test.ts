@@ -110,6 +110,7 @@ describe("validateFields: experience", () => {
       {
         title: "Software Engineer",
         company: "Docstribe AI",
+        excerpt: "Built production AI agents and the APIs behind them.",
         start: "2024-01",
         end: "2024-12",
         status: "published",
@@ -117,6 +118,9 @@ describe("validateFields: experience", () => {
       "publish",
     );
     expect(valid.success).toBe(true);
+    expect(valid.data.excerpt).toBe(
+      "Built production AI agents and the APIs behind them.",
+    );
     expect(valid.data.start).toBe("2024-01");
 
     for (const bad of ["2024-13", "2024-00", "2024-01-01", "2024-1"]) {
@@ -163,6 +167,12 @@ describe("validateFields: experience", () => {
     expect(result.success).toBe(false);
     expect(result.errors.title).toBeTruthy();
     expect(result.errors.company).toBeTruthy();
+  });
+
+  it("exposes experience on its detail route and sorts newest first", () => {
+    expect(experience.livePath).toBe("/experience/{{slug}}/");
+    expect(experience.sort).toEqual({ field: "start", order: "desc" });
+    expect(experience.fields.map((field) => field.name)).toContain("excerpt");
   });
 });
 

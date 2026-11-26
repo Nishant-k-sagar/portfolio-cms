@@ -5,7 +5,8 @@ export function SignIn() {
         <p className="kicker">Portfolio CMS</p>
         <h1 id="signin-title">Sign in to publish</h1>
         <p className="muted" style={{ maxWidth: "60ch" }}>
-          Write posts, projects, pages and timeline entries from any device.
+          Write posts, projects, pages, timeline entries, skills, social links
+          and experience from any device.
           Drafts stay on the private <code>cms-drafts</code> branch until you
           explicitly publish to <code>main</code>.
         </p>

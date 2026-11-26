@@ -139,7 +139,7 @@ export function CollectionList({
                   <br />
                   <span className="muted">{entry.slug}</span>
                 </td>
-                <td>{entry.date ?? "—"}</td>
+                <td>{entry.start ?? entry.date ?? "—"}</td>
                 <td>
                   <StateBadge state={entry.state} />
                 </td>
@@ -179,7 +179,8 @@ export function CollectionList({
           <article className="card" key={entry.slug}>
             <h2 style={{ marginTop: 0 }}>{entry.title}</h2>
             <p className="muted">
-              {entry.date ?? "No date"} · <code>{entry.slug}</code>
+              {entry.start ?? entry.date ?? "No date"} ·{" "}
+              <code>{entry.slug}</code>
             </p>
             <p>
               <StateBadge state={entry.state} />
